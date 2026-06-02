@@ -31,13 +31,11 @@ export default function DashboardPage() {
         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2">Welcome back, {user?.name}!</h1>
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           </div>
 
           {/* Stats Cards */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                  </div>
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Active Listings</CardTitle>
                 <Package className="h-4 w-4 text-muted-foreground" />
