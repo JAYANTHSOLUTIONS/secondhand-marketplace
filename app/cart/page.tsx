@@ -72,8 +72,8 @@ export default function CartPage() {
             {items.map((item) => (
               <Card key={item.id}>
                 <CardContent className="p-6">
-                  <div className="flex gap-4">
-                    <div className="w-24 h-24 flex-shrink-0">
+                  <div className="flex flex-col gap-4 sm:flex-row">
+                    <div className="w-full sm:w-24 h-24 flex-shrink-0">
                       <img
                         src={item.product.images[0] || "/placeholder.svg"}
                         alt={item.product.title}
@@ -82,7 +82,7 @@ export default function CartPage() {
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between mb-2">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-2">
                         <div>
                           <h3 className="font-semibold text-lg mb-1">
                             <Link href={`/product/${item.product.id}`} className="hover:text-primary">
@@ -106,7 +106,7 @@ export default function CartPage() {
                         </Button>
                       </div>
 
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
                           <div className="flex items-center border rounded-lg">
                             <Button
@@ -131,10 +131,10 @@ export default function CartPage() {
                         </div>
 
                         <div className="text-right">
-                          <div className="font-bold text-lg">${(item.product.price * item.quantity).toFixed(2)}</div>
+                          <div className="font-bold text-lg">₹{(item.product.price * item.quantity).toFixed(2)}</div>
                           {item.product.originalPrice && (
                             <div className="text-sm text-muted-foreground line-through">
-                              ${(item.product.originalPrice * item.quantity).toFixed(2)}
+                              ₹{(item.product.originalPrice * item.quantity).toFixed(2)}
                             </div>
                           )}
                         </div>
@@ -155,29 +155,29 @@ export default function CartPage() {
               <CardContent className="space-y-4">
                 <div className="flex justify-between">
                   <span>Subtotal ({getTotalItems()} items)</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>₹{subtotal.toFixed(2)}</span>
                 </div>
 
                 <div className="flex justify-between">
                   <span>Shipping</span>
-                  <span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
+                  <span>{shipping === 0 ? "Free" : `₹${shipping.toFixed(2)}`}</span>
                 </div>
 
                 <div className="flex justify-between">
                   <span>Tax</span>
-                  <span>${tax.toFixed(2)}</span>
+                  <span>₹{tax.toFixed(2)}</span>
                 </div>
 
                 <Separator />
 
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>₹{total.toFixed(2)}</span>
                 </div>
 
                 {shipping > 0 && (
                   <div className="text-sm text-muted-foreground text-center p-3 bg-muted/30 rounded-lg">
-                    Add ${(50 - subtotal).toFixed(2)} more for free shipping!
+                    Add ₹{(50 - subtotal).toFixed(2)} more for free shipping!
                   </div>
                 )}
 

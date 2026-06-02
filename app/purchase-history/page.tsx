@@ -64,7 +64,7 @@ export default function PurchaseHistoryPage() {
 
         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-4">
               <div>
                 <h1 className="text-3xl font-bold mb-2">Purchase History</h1>
                 <p className="text-muted-foreground">Track your orders and past purchases</p>
@@ -139,7 +139,7 @@ export default function PurchaseHistoryPage() {
               {filteredOrders.map((order) => (
                 <Card key={order.id}>
                   <CardHeader>
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <CardTitle className="text-lg">Order #{order.id}</CardTitle>
                         <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
@@ -157,7 +157,7 @@ export default function PurchaseHistoryPage() {
                         <Badge variant={getStatusColor(order.status)} className="mb-2">
                           {order.status}
                         </Badge>
-                        <p className="text-2xl font-bold">${order.total.toFixed(2)}</p>
+                        <p className="text-2xl font-bold">₹{order.total.toFixed(2)}</p>
                       </div>
                     </div>
                   </CardHeader>
@@ -166,7 +166,7 @@ export default function PurchaseHistoryPage() {
                       {/* Order Items */}
                       <div className="grid gap-3">
                         {order.items.map((item) => (
-                          <div key={item.id} className="flex items-center gap-4 p-3 bg-muted/30 rounded-lg">
+                          <div key={item.id} className="flex flex-col gap-4 p-3 bg-muted/30 rounded-lg sm:flex-row sm:items-center">
                             <img
                               src={item.product.images[0] || "/placeholder.svg"}
                               alt={item.product.title}
@@ -182,8 +182,8 @@ export default function PurchaseHistoryPage() {
                                 <span className="text-sm text-muted-foreground">Qty: {item.quantity}</span>
                               </div>
                             </div>
-                            <div className="text-right">
-                              <p className="font-medium">${(item.product.price * item.quantity).toFixed(2)}</p>
+                            <div className="text-left sm:text-right">
+                              <p className="font-medium">₹{(item.product.price * item.quantity).toFixed(2)}</p>
                               <Button variant="ghost" size="sm" asChild>
                                 <Link href={`/product/${item.product.id}`}>
                                   <Eye className="h-4 w-4 mr-1" />
@@ -196,7 +196,7 @@ export default function PurchaseHistoryPage() {
                       </div>
 
                       {/* Order Actions */}
-                      <div className="flex items-center justify-between pt-4 border-t">
+                      <div className="flex flex-col gap-3 pt-4 border-t sm:flex-row sm:items-center sm:justify-between">
                         <div className="text-sm text-muted-foreground">
                           {order.status === "delivered" ? (
                             <span>Delivered on {new Date(order.estimatedDelivery).toLocaleDateString()}</span>

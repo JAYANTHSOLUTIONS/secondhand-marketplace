@@ -15,7 +15,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { ProtectedRoute } from "@/components/protected-route"
 import { Header } from "@/components/header"
 import { Breadcrumb } from "@/components/breadcrumb"
-import { Upload, X, Plus, DollarSign, Package, Camera, AlertCircle } from "lucide-react"
+import { Upload, X, Plus, IndianRupee, Package, Camera, AlertCircle } from "lucide-react"
 import { useAuth } from "@/lib/auth"
 import { useProducts, categories, conditions } from "@/lib/products"
 
@@ -267,7 +267,7 @@ export default function SellPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <DollarSign className="mr-2 h-5 w-5" />
+                    <IndianRupee className="mr-2 h-5 w-5" />
                     Pricing
                   </CardTitle>
                 </CardHeader>
@@ -276,7 +276,7 @@ export default function SellPage() {
                     <div className="space-y-2">
                       <Label htmlFor="price">Selling Price *</Label>
                       <div className="relative">
-                        <DollarSign className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <IndianRupee className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
                           id="price"
                           type="number"
@@ -294,7 +294,7 @@ export default function SellPage() {
                     <div className="space-y-2">
                       <Label htmlFor="originalPrice">Original Price (optional)</Label>
                       <div className="relative">
-                        <DollarSign className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <IndianRupee className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
                           id="originalPrice"
                           type="number"
@@ -321,7 +321,7 @@ export default function SellPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex gap-2">
+                  <div className="flex flex-col gap-2 sm:flex-row">
                     <Input
                       placeholder="e.g., vintage, designer, eco-friendly"
                       value={newTag}
@@ -355,7 +355,7 @@ export default function SellPage() {
               </Card>
 
               {/* Submit */}
-              <div className="flex gap-4">
+              <div className="flex flex-col gap-4 sm:flex-row">
                 <Button type="button" variant="outline" onClick={() => router.back()} className="flex-1">
                   Cancel
                 </Button>

@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Separator } from "@/components/ui/separator"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,13 +42,13 @@ export function Header() {
     <header className="sticky top-4 z-50 w-full px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto">
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg shadow-black/5 supports-[backdrop-filter]:bg-white/5">
-          <div className="flex h-16 items-center justify-between px-6">
+          <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary">
                 <Leaf className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="text-xl font-bold text-primary">EcoFinds</span>
+              <span className="text-lg font-bold text-primary sm:text-xl">EcoFinds</span>
             </Link>
 
             {user && (
@@ -182,9 +184,100 @@ export function Header() {
               )}
 
               {/* Mobile Menu */}
-              <Button variant="ghost" size="icon" className="lg:hidden">
-                <Menu className="h-5 w-5" />
-              </Button>
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="lg:hidden">
+                    <Menu className="h-5 w-5" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-80">
+                  <SheetHeader>
+                    <SheetTitle>Menu</SheetTitle>
+                  </SheetHeader>
+                  <div className="mt-6 space-y-6">
+                    {user && (
+                      <div className="space-y-4">
+                        <div className="relative">
+                          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                          <Input
+                            placeholder="Search for items..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="pl-10"
+                          />
+                        </div>
+                        <Separator />
+                      </div>
+                    )}
+
+                    <div className="space-y-2">
+                      <Button variant="ghost" className="w-full justify-start" asChild>
+                        <Link href="/browse">
+                          <Search className="mr-2 h-4 w-4" />
+                          Browse
+                        </Link>
+                      </Button>
+                      <Button variant="ghost" className="w-full justify-start" asChild>
+                        <Link href="/cart">
+                          <ShoppingCart className="mr-2 h-4 w-4" />
+                          Cart
+                          {cartItemCount > 0 && (
+                            <Badge className="ml-auto h-5 w-5 rounded-full p-0 text-xs">{cartItemCount}</Badge>
+                          )}
+                        </Link>
+                      </Button>
+                      <Button variant="ghost" className="w-full justify-start" asChild>
+                        <Link href="/sell">
+                          <Plus className="mr-2 h-4 w-4" />
+                          Sell
+                        </Link>
+                      </Button>
+                    </div>
+
+                    {user ? (
+                      <>
+                        <Separator />
+                        <div className="space-y-2">
+                          <Button variant="ghost" className="w-full justify-start" asChild>
+                            <Link href="/dashboard">
+                              <LayoutDashboard className="mr-2 h-4 w-4" />
+                              Dashboard
+                            </Link>
+                          </Button>
+                          <Button variant="ghost" className="w-full justify-start" asChild>
+                            <Link href="/my-listings">
+                              <Package className="mr-2 h-4 w-4" />
+                              My Listings
+                            </Link>
+                          </Button>
+                          <Button variant="ghost" className="w-full justify-start" asChild>
+                            <Link href="/purchase-history">
+                              <CreditCard className="mr-2 h-4 w-4" />
+                              Purchase History
+                            </Link>
+                          </Button>
+                          <Button variant="ghost" className="w-full justify-start" onClick={logout}>
+                            <LogOut className="mr-2 h-4 w-4" />
+                            Logout
+                          </Button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <Separator />
+                        <div className="space-y-2">
+                          <Button className="w-full" asChild>
+                            <Link href="/login">Sign in</Link>
+                          </Button>
+                          <Button variant="outline" className="w-full" asChild>
+                            <Link href="/register">Sign up</Link>
+                          </Button>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </SheetContent>
+              </Sheet>
             </div>
           </div>
         </div>

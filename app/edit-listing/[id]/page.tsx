@@ -265,7 +265,7 @@ export default function EditListingPage({ params }: { params: { id: string } }) 
                     <div className="space-y-2">
                       <Label htmlFor="price">Your Price *</Label>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₹</span>
                         <Input
                           id="price"
                           type="number"
@@ -283,7 +283,7 @@ export default function EditListingPage({ params }: { params: { id: string } }) 
                     <div className="space-y-2">
                       <Label htmlFor="originalPrice">Original Price (optional)</Label>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₹</span>
                         <Input
                           id="originalPrice"
                           type="number"
@@ -317,7 +317,7 @@ export default function EditListingPage({ params }: { params: { id: string } }) 
                         </Badge>
                       ))}
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col gap-2 sm:flex-row">
                       <Input
                         placeholder="Add a tag..."
                         value={newTag}
@@ -330,7 +330,7 @@ export default function EditListingPage({ params }: { params: { id: string } }) 
                     </div>
                   </div>
 
-                  <div className="flex gap-4 pt-4">
+                  <div className="flex flex-col gap-4 pt-4 sm:flex-row">
                     <Button type="submit" disabled={loading} className="flex-1">
                       {loading ? (
                         <>

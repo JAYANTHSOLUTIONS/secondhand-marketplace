@@ -57,7 +57,7 @@ export default function HomePage() {
               <div className="flex items-center justify-center gap-6 text-sm text-white/80">
                 <div className="flex items-center gap-2">
                   <Truck className="h-4 w-4" />
-                  <span>Free shipping over $50</span>
+                  <span>Free shipping over ₹50</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Award className="h-4 w-4" />
@@ -288,7 +288,7 @@ export default function HomePage() {
               <div className="flex items-center gap-6 text-sm text-white/80">
                 <div className="flex items-center gap-2">
                   <Truck className="h-4 w-4" />
-                  <span>Free shipping over $50</span>
+                  <span>Free shipping over ₹50</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Award className="h-4 w-4" />
@@ -385,43 +385,63 @@ export default function HomePage() {
             {[
               {
                 id: 1,
-                title: "Vintage Leather Jacket",
-                price: "$45",
-                originalPrice: "$120",
-                image: "/vintage-leather-jacket.png",
-                condition: "Excellent",
-                seller: "Sarah M.",
-                discount: "62% off",
-              },
-              {
-                id: 2,
                 title: "Mid-Century Modern Chair",
-                price: "$85",
-                originalPrice: "$200",
+                price: "₹7,500",
+                originalPrice: "₹18,000",
                 image: "/mid-century-modern-chair.jpg",
                 condition: "Good",
                 seller: "Mike R.",
-                discount: "57% off",
+                discount: "58% off",
               },
               {
-                id: 3,
+                id: 2,
                 title: "Designer Handbag",
-                price: "$120",
-                originalPrice: "$350",
+                price: "₹9,200",
+                originalPrice: "₹26,000",
                 image: "/luxury-quilted-handbag.png",
                 condition: "Like New",
                 seller: "Emma L.",
-                discount: "66% off",
+                discount: "65% off",
               },
               {
-                id: 4,
+                id: 3,
                 title: "Acoustic Guitar",
-                price: "$180",
-                originalPrice: "$400",
+                price: "₹13,500",
+                originalPrice: "₹28,000",
                 image: "/acoustic-guitar.png",
                 condition: "Very Good",
                 seller: "David K.",
-                discount: "55% off",
+                discount: "52% off",
+              },
+              {
+                id: 4,
+                title: "Reusable Water Bottle",
+                price: "₹850",
+                originalPrice: "₹1,500",
+                image: "/reusable-water-bottle.png",
+                condition: "New",
+                seller: "Priya S.",
+                discount: "43% off",
+              },
+              {
+                id: 5,
+                title: "Organic Cotton Tote",
+                price: "₹650",
+                originalPrice: "₹1,200",
+                image: "/simple-canvas-tote.png",
+                condition: "New",
+                seller: "Arjun V.",
+                discount: "46% off",
+              },
+              {
+                id: 6,
+                title: "Eco Starter Bundle",
+                price: "₹2,100",
+                originalPrice: "₹3,800",
+                image: "/default-product.jpg",
+                condition: "Excellent",
+                seller: "Nisha K.",
+                discount: "45% off",
               },
             ].map((product) => (
               <Card

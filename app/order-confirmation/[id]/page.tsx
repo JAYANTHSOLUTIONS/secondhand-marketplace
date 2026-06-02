@@ -62,8 +62,8 @@ export default function OrderConfirmationPage({ params }: { params: { id: string
                 <CardTitle>Order Status</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
                         <CheckCircle className="h-4 w-4 text-green-600" />
@@ -143,7 +143,7 @@ export default function OrderConfirmationPage({ params }: { params: { id: string
               <CardContent>
                 <div className="space-y-4">
                   {order.items.map((item) => (
-                    <div key={item.id} className="flex gap-4">
+                    <div key={item.id} className="flex flex-col gap-4 sm:flex-row">
                       <img
                         src={item.product.images[0] || "/placeholder.svg"}
                         alt={item.product.title}
@@ -159,8 +159,8 @@ export default function OrderConfirmationPage({ params }: { params: { id: string
                           <span className="text-sm text-muted-foreground">Qty: {item.quantity}</span>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="font-medium">${(item.product.price * item.quantity).toFixed(2)}</p>
+                      <div className="text-left sm:text-right">
+                        <p className="font-medium">₹{(item.product.price * item.quantity).toFixed(2)}</p>
                       </div>
                     </div>
                   ))}
@@ -171,20 +171,20 @@ export default function OrderConfirmationPage({ params }: { params: { id: string
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span>Subtotal</span>
-                    <span>${(order.total - order.total * 0.08 - (order.total > 50 ? 0 : 9.99)).toFixed(2)}</span>
+                    <span>₹{(order.total - order.total * 0.08 - (order.total > 50 ? 0 : 9.99)).toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span>Shipping</span>
-                    <span>{order.total > 50 ? "Free" : "$9.99"}</span>
+                    <span>{order.total > 50 ? "Free" : "₹9.99"}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span>Tax</span>
-                    <span>${(order.total * 0.08).toFixed(2)}</span>
+                    <span>₹{(order.total * 0.08).toFixed(2)}</span>
                   </div>
                   <Separator />
                   <div className="flex justify-between font-bold">
                     <span>Total</span>
-                    <span>${order.total.toFixed(2)}</span>
+                    <span>₹{order.total.toFixed(2)}</span>
                   </div>
                 </div>
               </CardContent>

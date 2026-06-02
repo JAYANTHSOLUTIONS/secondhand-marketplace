@@ -428,8 +428,7 @@ export default function CheckoutPage() {
                                   <strong>Balance:</strong> {metaMaskAccount.balance} ETH
                                 </p>
                                 <p>
-                                  <strong>Payment Amount:</strong> {ethAmount.toFixed(6)} ETH (≈ ${total.toFixed(2)}{" "}
-                                  USD)
+                                  <strong>Payment Amount:</strong> {ethAmount.toFixed(6)} ETH (≈ ₹{total.toFixed(2)})
                                 </p>
                               </div>
 
@@ -499,7 +498,7 @@ export default function CheckoutPage() {
                             <p className="text-sm font-medium truncate">{item.product.title}</p>
                             <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
                           </div>
-                          <div className="text-sm font-medium">${(item.product.price * item.quantity).toFixed(2)}</div>
+                          <div className="text-sm font-medium">₹{(item.product.price * item.quantity).toFixed(2)}</div>
                         </div>
                       ))}
                     </div>
@@ -510,17 +509,17 @@ export default function CheckoutPage() {
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm">
                         <span>Subtotal ({getTotalItems()} items)</span>
-                        <span>${subtotal.toFixed(2)}</span>
+                        <span>₹{subtotal.toFixed(2)}</span>
                       </div>
 
                       <div className="flex justify-between text-sm">
                         <span>Shipping</span>
-                        <span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
+                        <span>{shipping === 0 ? "Free" : `₹${shipping.toFixed(2)}`}</span>
                       </div>
 
                       <div className="flex justify-between text-sm">
                         <span>Tax</span>
-                        <span>${tax.toFixed(2)}</span>
+                        <span>₹{tax.toFixed(2)}</span>
                       </div>
 
                       <Separator />
@@ -528,7 +527,7 @@ export default function CheckoutPage() {
                       <div className="flex justify-between text-lg font-bold">
                         <span>Total</span>
                         <div className="text-right">
-                          <div>${total.toFixed(2)}</div>
+                          <div>₹{total.toFixed(2)}</div>
                           {paymentMethod === "crypto" && (
                             <div className="text-sm font-normal text-muted-foreground">
                               ≈ {ethAmount.toFixed(6)} ETH

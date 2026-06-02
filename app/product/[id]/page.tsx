@@ -224,7 +224,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
           <div className="space-y-8">
             <div>
-              <div className="flex items-start justify-between mb-4">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-3">
                     <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
@@ -254,15 +254,15 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               {/* Price section */}
               <div className="bg-muted/30 rounded-xl p-6 mb-6">
                 <div className="flex items-baseline gap-4 mb-3">
-                  <span className="text-4xl font-bold text-primary">${product.price}</span>
+                  <span className="text-4xl font-bold text-primary">₹{product.price}</span>
                   {product.originalPrice && (
-                    <span className="text-xl text-muted-foreground line-through">${product.originalPrice}</span>
+                    <span className="text-xl text-muted-foreground line-through">₹{product.originalPrice}</span>
                   )}
                 </div>
                 {product.originalPrice && (
                   <div className="flex items-center gap-2">
                     <Badge variant="destructive" className="font-semibold">
-                      Save ${savings} ({savingsPercentage}% off)
+                      Save ₹{savings} ({savingsPercentage}% off)
                     </Badge>
                     <span className="text-sm text-muted-foreground">compared to retail price</span>
                   </div>
@@ -270,7 +270,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               </div>
 
               {/* Stats */}
-              <div className="flex items-center gap-6 text-sm text-muted-foreground mb-6">
+              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
                 <div className="flex items-center gap-2">
                   <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                   <span className="font-medium">4.8 (23 reviews)</span>
@@ -284,7 +284,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
             <Card className="border-2">
               <CardContent className="p-6">
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                   <Avatar className="h-12 w-12">
                     <AvatarImage src={product.sellerAvatar || "/placeholder.svg"} />
                     <AvatarFallback className="text-lg">{product.sellerName.charAt(0)}</AvatarFallback>
@@ -300,7 +300,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                       <span>98% positive feedback</span>
                     </div>
                   </div>
-                  <Button variant="outline" className="h-10 bg-transparent">
+                  <Button variant="outline" className="h-10 w-full bg-transparent sm:w-auto">
                     <MessageCircle className="mr-2 h-4 w-4" />
                     Message Seller
                   </Button>
@@ -309,7 +309,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </Card>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Label className="text-sm font-medium">Quantity:</Label>
                 <div className="flex items-center border rounded-lg">
                   <Button
@@ -328,7 +328,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Button size="lg" className="h-12 text-base font-semibold" onClick={handleAddToCart}>
                   <ShoppingCart className="mr-2 h-5 w-5" />
                   Add to Cart
@@ -345,7 +345,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </div>
 
             {/* Trust badges */}
-            <div className="grid grid-cols-3 gap-4 pt-4 border-t">
+            <div className="grid grid-cols-1 gap-4 pt-4 border-t sm:grid-cols-3">
               <div className="flex flex-col items-center gap-3 text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
                   <Shield className="h-6 w-6 text-primary" />
@@ -361,7 +361,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                 </div>
                 <div>
                   <div className="font-medium text-sm">Fast Shipping</div>
-                  <div className="text-xs text-muted-foreground">Free shipping over $50</div>
+                  <div className="text-xs text-muted-foreground">Free shipping over ₹50</div>
                 </div>
               </div>
               <div className="flex flex-col items-center gap-3 text-center">
@@ -380,7 +380,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         <div className="grid lg:grid-cols-3 gap-8 mb-12">
           <div className="lg:col-span-2">
             <Tabs defaultValue="description" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className="grid w-full grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-0">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="details">Details</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
@@ -415,7 +415,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                   <CardContent className="p-6">
                     <h2 className="text-xl font-semibold mb-4">Item Details</h2>
                     <div className="space-y-4">
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                           <span className="text-sm text-muted-foreground">Condition</span>
                           <div className="font-medium">{product.condition}</div>
@@ -447,7 +447,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                         <Truck className="h-5 w-5 text-primary mt-0.5" />
                         <div>
                           <div className="font-medium">Free Standard Shipping</div>
-                          <div className="text-sm text-muted-foreground">On orders over $50 • 3-5 business days</div>
+                          <div className="text-sm text-muted-foreground">On orders over ₹50 • 3-5 business days</div>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
@@ -497,7 +497,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
         {relatedProducts.length > 0 && (
           <section className="border-t pt-12">
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
               <h2 className="text-2xl font-bold">You Might Also Like</h2>
               <Button variant="outline" asChild>
                 <Link href={`/browse?category=${product.category}`}>View All in {product.category}</Link>
@@ -535,10 +535,10 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                       </h3>
                       <p className="text-xs text-muted-foreground mb-2">by {relatedProduct.sellerName}</p>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-primary">${relatedProduct.price}</span>
+                        <span className="font-bold text-primary">₹{relatedProduct.price}</span>
                         {relatedProduct.originalPrice && (
                           <span className="text-xs text-muted-foreground line-through">
-                            ${relatedProduct.originalPrice}
+                            ₹{relatedProduct.originalPrice}
                           </span>
                         )}
                       </div>

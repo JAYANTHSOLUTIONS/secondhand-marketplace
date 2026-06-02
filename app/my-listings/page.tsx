@@ -39,7 +39,7 @@ export default function MyListingsPage() {
 
         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-4">
               <div>
                 <h1 className="text-3xl font-bold mb-2">My Listings</h1>
                 <p className="text-muted-foreground">Manage your active and sold items</p>
@@ -53,7 +53,7 @@ export default function MyListingsPage() {
             </div>
 
             {/* Search and filters */}
-            <div className="flex gap-4 mb-6">
+            <div className="flex flex-col gap-4 mb-6 sm:flex-row">
               <div className="relative flex-1 max-w-md">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -91,7 +91,7 @@ export default function MyListingsPage() {
               {filteredProducts.map((product) => (
                 <Card key={product.id}>
                   <CardContent className="p-6">
-                    <div className="flex gap-6">
+                    <div className="flex flex-col gap-6 sm:flex-row">
                       {/* Product Image */}
                       <div className="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0">
                         <img
@@ -103,7 +103,7 @@ export default function MyListingsPage() {
 
                       {/* Product Details */}
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between mb-2">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-2">
                           <div>
                             <h3 className="font-semibold text-lg mb-1">{product.title}</h3>
                             <div className="flex items-center gap-2 mb-2">
@@ -144,12 +144,12 @@ export default function MyListingsPage() {
 
                         <p className="text-muted-foreground text-sm mb-3 line-clamp-2">{product.description}</p>
 
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="text-2xl font-bold text-primary">${product.price}</span>
+                            <span className="text-2xl font-bold text-primary">₹{product.price}</span>
                             {product.originalPrice && (
                               <span className="text-sm text-muted-foreground line-through">
-                                ${product.originalPrice}
+                                ₹{product.originalPrice}
                               </span>
                             )}
                           </div>

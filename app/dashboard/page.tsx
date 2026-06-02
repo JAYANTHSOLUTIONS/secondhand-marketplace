@@ -5,7 +5,7 @@ import { Header } from "@/components/header"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Package, Plus, Eye, Heart, DollarSign, TrendingUp, ShoppingBag, Clock } from "lucide-react"
+import { Package, Plus, Eye, Heart, IndianRupee, TrendingUp, ShoppingBag, Clock } from "lucide-react"
 import Link from "next/link"
 import { useAuth } from "@/lib/auth"
 import { useProducts } from "@/lib/products"
@@ -31,12 +31,13 @@ export default function DashboardPage() {
         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2">Welcome back, {user?.name}!</h1>
-            <p className="text-muted-foreground">Manage your EcoFinds account and listings</p>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           </div>
 
           {/* Stats Cards */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <Card>
+                  </div>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Active Listings</CardTitle>
                 <Package className="h-4 w-4 text-muted-foreground" />
@@ -72,10 +73,10 @@ export default function DashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Total Purchases</CardTitle>
-                <DollarSign className="h-4 w-4 text-muted-foreground" />
+                <IndianRupee className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">${totalEarnings.toFixed(0)}</div>
+                <div className="text-2xl font-bold">₹{totalEarnings.toFixed(0)}</div>
                 <p className="text-xs text-muted-foreground">{orders.length} orders placed</p>
               </CardContent>
             </Card>
@@ -87,7 +88,7 @@ export default function DashboardPage() {
               {/* Recent Listings */}
               <Card>
                 <CardHeader>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <CardTitle>Your Recent Listings</CardTitle>
                       <CardDescription>Manage your active and sold items</CardDescription>
@@ -113,7 +114,7 @@ export default function DashboardPage() {
                   ) : (
                     <div className="space-y-4">
                       {userProducts.slice(0, 3).map((item) => (
-                        <div key={item.id} className="flex items-center justify-between p-4 border rounded-lg">
+                        <div key={item.id} className="flex flex-col gap-4 p-4 border rounded-lg sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex items-center space-x-4">
                             <img
                               src={item.images[0] || "/placeholder.svg"}
@@ -123,7 +124,7 @@ export default function DashboardPage() {
                             <div>
                               <h4 className="font-medium">{item.title}</h4>
                               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                                <span>${item.price}</span>
+                                <span>₹{item.price}</span>
                                 <Badge variant={item.status === "active" ? "default" : "secondary"}>
                                   {item.status}
                                 </Badge>
@@ -157,7 +158,7 @@ export default function DashboardPage() {
               {/* Recent Orders */}
               <Card>
                 <CardHeader>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <CardTitle>Recent Purchases</CardTitle>
                       <CardDescription>Your latest orders and purchases</CardDescription>
@@ -180,7 +181,7 @@ export default function DashboardPage() {
                   ) : (
                     <div className="space-y-4">
                       {recentOrders.map((order) => (
-                        <div key={order.id} className="flex items-center justify-between p-4 border rounded-lg">
+                        <div key={order.id} className="flex flex-col gap-4 p-4 border rounded-lg sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex items-center space-x-4">
                             <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
                               <ShoppingBag className="h-6 w-6 text-primary" />
@@ -193,8 +194,8 @@ export default function DashboardPage() {
                               </div>
                             </div>
                           </div>
-                          <div className="text-right">
-                            <p className="font-medium">${order.total.toFixed(2)}</p>
+                          <div className="text-left sm:text-right">
+                            <p className="font-medium">₹{order.total.toFixed(2)}</p>
                             <p className="text-sm text-muted-foreground">
                               {new Date(order.createdAt).toLocaleDateString()}
                             </p>

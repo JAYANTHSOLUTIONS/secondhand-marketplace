@@ -174,15 +174,15 @@ export default function ContactPage() {
                     <span className="font-semibold">Customer Support</span>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <span>Monday - Friday</span>
                       <span className="text-muted-foreground">9:00 AM - 6:00 PM EST</span>
                     </div>
-                    <div className="flex justify-between">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <span>Saturday</span>
                       <span className="text-muted-foreground">10:00 AM - 4:00 PM EST</span>
                     </div>
-                    <div className="flex justify-between">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <span>Sunday</span>
                       <span className="text-muted-foreground">Closed</span>
                     </div>

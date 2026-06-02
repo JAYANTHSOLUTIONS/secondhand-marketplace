@@ -20,7 +20,7 @@ export default function BrowsePage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("all")
   const [selectedCondition, setSelectedCondition] = useState("all")
-  const [priceRange, setPriceRange] = useState([0, 500])
+  const [priceRange, setPriceRange] = useState([0, 20000])
   const [sortBy, setSortBy] = useState("newest")
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
 
@@ -76,7 +76,7 @@ export default function BrowsePage() {
     setSearchQuery("")
     setSelectedCategory("all")
     setSelectedCondition("all")
-    setPriceRange([0, 500])
+    setPriceRange([0, 20000])
     setSortBy("newest")
   }
 
@@ -87,7 +87,7 @@ export default function BrowsePage() {
         selectedCondition !== "all" ||
         searchQuery ||
         priceRange[0] > 0 ||
-        priceRange[1] < 500) && (
+        priceRange[1] < 20000) && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <Label className="text-sm font-medium">Active Filters</Label>
@@ -108,10 +108,10 @@ export default function BrowsePage() {
                 <X className="h-3 w-3 cursor-pointer" onClick={() => setSelectedCondition("all")} />
               </Badge>
             )}
-            {(priceRange[0] > 0 || priceRange[1] < 500) && (
+            {(priceRange[0] > 0 || priceRange[1] < 20000) && (
               <Badge variant="secondary" className="flex items-center gap-1">
-                ${priceRange[0]}-${priceRange[1]}
-                <X className="h-3 w-3 cursor-pointer" onClick={() => setPriceRange([0, 500])} />
+                ₹{priceRange[0]}-{priceRange[1]}
+                <X className="h-3 w-3 cursor-pointer" onClick={() => setPriceRange([0, 20000])} />
               </Badge>
             )}
           </div>
@@ -159,11 +159,11 @@ export default function BrowsePage() {
       <div className="space-y-4">
         <Label className="text-sm font-medium">Price Range</Label>
         <div className="px-3">
-          <Slider value={priceRange} onValueChange={setPriceRange} max={500} min={0} step={5} className="w-full" />
+          <Slider value={priceRange} onValueChange={setPriceRange} max={20000} min={0} step={100} className="w-full" />
         </div>
         <div className="flex items-center justify-between text-sm text-muted-foreground">
-          <span className="font-medium">${priceRange[0]}</span>
-          <span className="font-medium">${priceRange[1]}</span>
+          <span className="font-medium">₹{priceRange[0]}</span>
+          <span className="font-medium">₹{priceRange[1]}</span>
         </div>
       </div>
     </div>
@@ -241,7 +241,7 @@ export default function BrowsePage() {
                   </Sheet>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   {/* View Mode Toggle */}
                   <div className="flex items-center border rounded-lg p-1">
                     <Button
@@ -264,7 +264,7 @@ export default function BrowsePage() {
 
                   {/* Sort */}
                   <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="w-48 h-10">
+                    <SelectTrigger className="w-full sm:w-48 h-10">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -306,14 +306,18 @@ export default function BrowsePage() {
                   <Card
                     key={product.id}
                     className={`group cursor-pointer hover:shadow-xl transition-all duration-300 border-0 shadow-sm hover:-translate-y-1 ${
-                      viewMode === "list" ? "flex flex-row overflow-hidden" : ""
+                      viewMode === "list" ? "flex flex-col overflow-hidden sm:flex-row" : ""
                     }`}
                   >
-                    <Link href={`/product/${product.id}`} className={viewMode === "list" ? "flex w-full" : ""}>
-                      <CardHeader className={`p-0 relative ${viewMode === "list" ? "w-48 flex-shrink-0" : ""}`}>
+                    <Link href={`/product/${product.id}`} className={viewMode === "list" ? "flex w-full flex-col sm:flex-row" : ""}>
+                      <CardHeader
+                        className={`p-0 relative ${viewMode === "list" ? "w-full flex-shrink-0 sm:w-48" : ""}`}
+                      >
                         <div
                           className={`overflow-hidden relative ${
-                            viewMode === "list" ? "aspect-square rounded-l-lg" : "aspect-square rounded-t-lg"
+                            viewMode === "list"
+                              ? "aspect-square rounded-t-lg sm:rounded-l-lg sm:rounded-t-none"
+                              : "aspect-square rounded-t-lg"
                           }`}
                         >
                           <img
@@ -361,12 +365,12 @@ export default function BrowsePage() {
                           </h3>
                           <p className="text-xs text-muted-foreground mb-3">by {product.sellerName}</p>
                         </div>
-                        <div className={`${viewMode === "list" ? "flex items-center justify-between" : ""}`}>
+                        <div className={`${viewMode === "list" ? "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" : ""}`}>
                           <div className="flex items-center gap-2 mb-2">
-                            <span className="font-bold text-lg text-primary">${product.price}</span>
+                            <span className="font-bold text-lg text-primary">₹{product.price}</span>
                             {product.originalPrice && (
                               <span className="text-sm text-muted-foreground line-through">
-                                ${product.originalPrice}
+                                ₹{product.originalPrice}
                               </span>
                             )}
                           </div>
